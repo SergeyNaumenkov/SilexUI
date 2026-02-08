@@ -1,0 +1,14 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Backends/" />
+  <Folder Name="/Plugins/" />
+  <Folder Name="/Sandbox/">
+    <Project Path="SilexUISandbox/SilexUISandbox.vcxproj" Id="da239501-4cce-451d-a8fe-d98bd2d480f2" />
+  </Folder>
+  <Folder Name="/UI Controls/">
+    <Project Path="SilexUI/SilexUI.vcxproj" Id="65d2d848-a19d-4d94-a5b5-b6d206912697" />
+  </Folder>
+</Solution>
