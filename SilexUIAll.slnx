@@ -9,6 +9,8 @@
     <Project Path="SilexUISandbox/SilexUISandbox.vcxproj" Id="da239501-4cce-451d-a8fe-d98bd2d480f2" />
   </Folder>
   <Folder Name="/UI Controls/">
-    <Project Path="SilexUI/SilexUI.vcxproj" Id="65d2d848-a19d-4d94-a5b5-b6d206912697" />
+    <Project Path="SilexUI/SilexUI.vcxproj" Id="65d2d848-a19d-4d94-a5b5-b6d206912697">
+      <BuildDependency Project="SilexUISandbox/SilexUISandbox.vcxproj" />
+    </Project>
   </Folder>
 </Solution>

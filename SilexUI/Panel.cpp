@@ -28,7 +28,9 @@ void Panel::Render()
 {
 	auto position = GetPosition();
 	auto size = GetSize();
-	gRenderSystem->DrawFilledRect(position.x, position.y, size.width, size.height, 0);
+	auto color = GetColor().ToLong();
+
+	SilexUIRenderer::GetRenderer()->DrawFilledRect(position.x, position.y, size.width, size.height, color);
 }
 
 /// <summary>
@@ -50,6 +52,15 @@ void Panel::SetSize(Vector2Size newSize)
 }
 
 /// <summary>
+/// Set color for widget
+/// </summary>
+/// <param name="clr">new color</param>
+void Panel::SetColor(Color clr)
+{
+	mColor = clr;
+}
+
+/// <summary>
 ///  Get position for widget
 /// </summary>
 /// <returns>Vector2Pos</returns>
@@ -65,6 +76,15 @@ Vector2Pos Panel::GetPosition()
 Vector2Size Panel::GetSize()
 {
 	return mSize;
+}
+
+/// <summary>
+/// Get Color for widget
+/// </summary>
+/// <returns>Current color</returns>
+Color Panel::GetColor()
+{
+	return mColor;
 }
 
 

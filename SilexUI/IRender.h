@@ -12,12 +12,27 @@
 
 #pragma once
 
-class IRender
+namespace SilexUIRenderer
 {
-public:
+	class IRender
+	{
+	public:
 
-	virtual void DrawFilledRect(float x, float y, float width, float height, long color) = 0;
-	virtual void DrawOutlineRect(float x, float y, float width, float height, long color) = 0;
+		virtual void DrawFilledRect(float x, float y, float width, float height, long color) = 0;
+		virtual void DrawOutlineRect(float x, float y, float width, float height, long color) = 0;
 
-};
-IRender* gRenderSystem;
+	};
+
+	// Get current renderer
+	inline IRender*& GetRenderer()
+	{
+		static IRender* render = nullptr;
+		return render;
+	}
+
+	// Initialize renderer
+	inline void InitializeRenderer(IRender* render)
+	{
+		GetRenderer() = render;
+	}
+}

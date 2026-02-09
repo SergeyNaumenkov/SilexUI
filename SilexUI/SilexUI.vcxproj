@@ -19,6 +19,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Color.h" />
     <ClInclude Include="IRender.h" />
     <ClInclude Include="Panel.h" />
     <ClInclude Include="Vector2.h" />
@@ -127,6 +128,13 @@
       </SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
+    <PostBuildEvent>
+      <Command>xcopy "$(TargetDir)$(ProjectName).lib" "$(SolutionDir)Build\lib\" /Y
+xcopy "$(ProjectDir)*.h" "$(SolutionDir)Build\include\" /Y</Command>
+    </PostBuildEvent>
+    <PostBuildEvent>
+      <Message>Copy Library and .h to Build Folder;</Message>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
@@ -145,6 +153,13 @@
       </SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
+    <PostBuildEvent>
+      <Command>xcopy "$(TargetDir)$(ProjectName).lib" "$(SolutionDir)Build\lib\" /Y
+xcopy "$(ProjectDir)*.h" "$(SolutionDir)Build\include\" /Y</Command>
+    </PostBuildEvent>
+    <PostBuildEvent>
+      <Message>Copy Library and .h to Build Folder;</Message>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
