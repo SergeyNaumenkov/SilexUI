@@ -16,12 +16,21 @@
 #include <Windows.h>
 #endif
 
-// Allow uses D3D11 renderer
-//#define USE_D3D11_RENDERER
-#include "RenderD3D11.h"
+#include "../SilexUICore/IResourceManager.h"
 
 // Widgets
-#include "include/Panel.h"
+#include "SilexUIModule.h"
+#include "Panel.h"
+#include "Button.h"
+#include "Image.h"
+#include "Text.h"
+#include "Slider.h"
+#include "Divider.h"
+#include "ProgressBar.h"
+#include "TextEntry.h"
+
+// Input
+#include "Input.h"
 
 #include <iostream>
 #include <fstream>
@@ -75,47 +84,104 @@ void AllocateNewConsoleWin32()
 	SetConsoleTitle(L"SilexUI Debug Console");
 }
 
+class FpsCounter {
+private:
+	LARGE_INTEGER m_frequency;
+	LARGE_INTEGER m_lastTime;
+	int m_frameCount;
+	float m_fps;
+	float m_timeElapsed;
+
+public:
+	FpsCounter() : m_frameCount(0), m_fps(0.0f), m_timeElapsed(0.0f) {
+		QueryPerformanceFrequency(&m_frequency);
+		QueryPerformanceCounter(&m_lastTime);
+	}
+
+	void Update() {
+		m_frameCount++;
+
+		LARGE_INTEGER currentTime;
+		QueryPerformanceCounter(&currentTime);
+
+		float deltaTime = (float)(currentTime.QuadPart - m_lastTime.QuadPart) / m_frequency.QuadPart;
+		m_timeElapsed += deltaTime;
+
+		if (m_timeElapsed >= 1.0f) { // Прошла секунда
+			m_fps = m_frameCount / m_timeElapsed;
+			m_frameCount = 0;
+			m_timeElapsed = 0.0f;
+
+			// Выводим в консоль
+			printf("FPS: %.1f\n", m_fps);
+		}
+
+		m_lastTime = currentTime;
+	}
+
+	float GetFPS() const { return m_fps; }
+};
+
+int windowWidth = 1280;
+int windowHeight = 720;
+void* gWndPtr = nullptr;
 int APIENTRY WinMain(HINSTANCE hInst, HINSTANCE hInstPrev, PSTR cmdline, int cmdshow)
 {
 	// Console
 	AllocateNewConsoleWin32();
 
 	// Create window
-	int windowWidth = 1280;
-	int windowHeight = 720;
-	auto wndPtr = _CreateWindow(windowWidth, windowHeight, hInst);
+	gWndPtr = _CreateWindow(windowWidth, windowHeight, hInst);
 
-	if (!wndPtr)
+	if (!gWndPtr)
 	{
 		printf("Failed create window\n");
 		return 1;
 	}
 
-	RenderD3D11* d3d11Render = new RenderD3D11();
+	// Load all default systems
+	SilexUIModule::Get()->LoadDefaultModules();
 
-	// Initialize renderer
-	if (!d3d11Render->Initialize(wndPtr, (float)windowWidth, (float)windowHeight))
-	{
-		printf("Failed initialize DirectX 11!\n");
+	// load render based on d3d11
+	SilexUIModule::Get()->LoadRender(SilexUIRender::DirectX11);
+
+	IRender* render = SilexUIModule::Get()->GetModule<IRender*>(IRender_Version);
+	if (!render->Initialize(gWndPtr, (float)windowWidth, (float)windowHeight))
 		return 1;
-	}
 
 	// Initialize interface for SilexUI 
-	SilexUIRenderer::InitializeRenderer(d3d11Render);
+	InitializeRenderer(render);
 
 	printf("All systems is initialized!\n");
 
-	// Create test panel
-	Panel* p = new Panel();
-	p->SetPosition(Vector2Pos(200,200));
-	p->SetSize(Vector2Size(200, 200));
-	p->SetColor(Color(255, 255, 255, 255));
+	// Get Resource manager
+	auto rs = SilexUIModule::Get()->GetModule<IResourceManager*>(IResourceManager_Version);
+	rs->SetCurrentRender(render);
+	auto font = rs->LoadFontFromFile("ConsolaFont", "consola.ttf", 20.0f);
+	auto test = rs->LoadImageFromFile("test", "test.png");
+	auto screen = rs->LoadImageFromFile("screen", "screen.png");
+
+	Panel* main = new Panel();
+	main->SetSize(Vector2Size(300, 300));
+
+	Button* click = new Button(main);
+	//click->SetPosition(Vector2Pos(20, 20));
+	click->GetTextContent()->SetFont(font);
+	click->GetTextContent()->SetText("Button 0");
+	click->SetEnable(true);
+
+	TextEntry* input = new TextEntry(main);
+	input->SetPosition(Vector2Pos(10, 250));
+
+
+	Input::GetInstance()->RegisterWidget(main);
 
 	bool isRunning = true;
+	FpsCounter fps = {};
 	MSG msg = {};
 	while (isRunning)
 	{
-		while (PeekMessage(&msg, nullptr, 0, 0, PM_REMOVE)) 
+		while (PeekMessage(&msg, nullptr, 0, 0, PM_REMOVE))
 		{
 			if (msg.message == WM_QUIT)
 			{
@@ -126,16 +192,51 @@ int APIENTRY WinMain(HINSTANCE hInst, HINSTANCE hInstPrev, PSTR cmdline, int cmd
 			TranslateMessage(&msg);
 			DispatchMessage(&msg);
 		}
-		d3d11Render->StartRender();
+		// Update our time
+		static float t = 0.0f;
+		static DWORD dwTimeStart = 0;
+		DWORD dwTimeCur = GetTickCount();
+		if (dwTimeStart == 0)
+			dwTimeStart = dwTimeCur;
+		t = (dwTimeCur - dwTimeStart) / 1000.0f;
 
-		// Render Panel from Silex UI
-		p->Render();
+		fps.Update();
 
-		d3d11Render->EndRender();
+		POINT pp = {};
+		GetCursorPos(&pp);
+
+		/*char fpsBuffer[128];
+		sprintf_s(fpsBuffer, 128, "fps: %f\n", fps.GetFPS());
+		printf(fpsBuffer);*/
+
+		render->StartRender();
+		Input::GetInstance()->ProcessInputEvents();
+
+		/*		// Получаем глобальные координаты мыши
+				POINT globalPt;
+				GetCursorPos(&globalPt);
+
+				// Получаем координаты окна на экране
+				RECT windowRect;
+				GetWindowRect((HWND)gWndPtr, &windowRect);
+
+				// Проверяем, внутри ли окна мышь
+				if (globalPt.x < windowRect.left ||
+					globalPt.x > windowRect.right ||
+					globalPt.y < windowRect.top ||
+					globalPt.y > windowRect.bottom)
+				{
+					// Мышь за пределами окна!
+					Input::GetInstance()->ForceReleaseAllEvents();
+				}*/
+
+		//main->Draw();
+		render->AddFilledRect(12, 12, 50, 50, Color(255, 255, 255, 255).ToLong());
+		render->EndRender();
 	}
 
-	delete d3d11Render;
-	d3d11Render = nullptr;
+	render->~IRender();
+	SilexUIModule::Get()->Unload();
 
 	return 0;
 }
@@ -149,15 +250,47 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 	}
 
 	case WM_MOUSEMOVE: {
+		{
+
+
+			InputEvent e = {  };
+			e.mMouseX = LOWORD(lParam);
+			e.mMouseY = HIWORD(lParam);
+			e.mIsLeftMouseDown = true;
+			e.type = InputEventType::MouseMove;
+
+
+
+			Input::GetInstance()->AddEvent(e);
+			break;
+		}
 		break;
 	}
 
 	case WM_LBUTTONDOWN: {
-		break;
+		{
+			InputEvent e = {  };
+			e.mMouseX = LOWORD(lParam);
+			e.mMouseY = HIWORD(lParam);
+			e.mIsLeftMouseDown = true;
+			e.type = InputEventType::MouseLeftButtonDown;
+
+			Input::GetInstance()->AddEvent(e);
+			break;
+		}
 	}
 
 	case WM_LBUTTONUP: {
+		{
+			InputEvent e = {  };
+			e.mMouseX = LOWORD(lParam);
+			e.mMouseY = HIWORD(lParam);
+			e.mIsLeftMouseDown = true;
+			e.type = InputEventType::MouseLeftButtonUp;
 
+			Input::GetInstance()->AddEvent(e);
+			break;
+		}
 		break;
 	}
 

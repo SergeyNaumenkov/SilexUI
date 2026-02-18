@@ -19,13 +19,34 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Button.h" />
     <ClInclude Include="Color.h" />
-    <ClInclude Include="IRender.h" />
+    <ClInclude Include="Divider.h" />
+    <ClInclude Include="DragAndDrop.h" />
+    <ClInclude Include="Image.h" />
+    <ClInclude Include="Input.h" />
     <ClInclude Include="Panel.h" />
+    <ClInclude Include="ProgressBar.h" />
+    <ClInclude Include="SilexUIModule.h" />
+    <ClInclude Include="Slider.h" />
+    <ClInclude Include="SliderNob.h" />
+    <ClInclude Include="Text.h" />
+    <ClInclude Include="TextEntry.h" />
     <ClInclude Include="Vector2.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Button.cpp" />
+    <ClCompile Include="Divider.cpp" />
+    <ClCompile Include="DragAndDrop.cpp" />
+    <ClCompile Include="Image.cpp" />
+    <ClCompile Include="Input.cpp" />
     <ClCompile Include="Panel.cpp" />
+    <ClCompile Include="ProgressBar.cpp" />
+    <ClCompile Include="SilexUIModule.cpp" />
+    <ClCompile Include="Slider.cpp" />
+    <ClCompile Include="SliderNob.cpp" />
+    <ClCompile Include="Text.cpp" />
+    <ClCompile Include="TextEntry.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
@@ -117,11 +138,12 @@
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_DEBUG;_LIB;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>../Shared/;../Build/;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>
@@ -147,6 +169,7 @@ xcopy "$(ProjectDir)*.h" "$(SolutionDir)Build\include\" /Y</Command>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <AdditionalIncludeDirectories>../Shared/;../Build/;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>

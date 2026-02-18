@@ -3,14 +3,15 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Folder Name="/Backends/" />
+  <Folder Name="/Backends/">
+    <Project Path="SilexUICore/SilexUICore.vcxproj" Id="a3c6d33a-3b52-48cd-9904-abc1962cecca" />
+    <Project Path="SilexUID3D11/SilexUID3D11.vcxproj" Id="171528a6-2d48-42ab-85b8-287d89b04be6" />
+  </Folder>
   <Folder Name="/Plugins/" />
   <Folder Name="/Sandbox/">
     <Project Path="SilexUISandbox/SilexUISandbox.vcxproj" Id="da239501-4cce-451d-a8fe-d98bd2d480f2" />
   </Folder>
   <Folder Name="/UI Controls/">
-    <Project Path="SilexUI/SilexUI.vcxproj" Id="65d2d848-a19d-4d94-a5b5-b6d206912697">
-      <BuildDependency Project="SilexUISandbox/SilexUISandbox.vcxproj" />
-    </Project>
+    <Project Path="SilexUI/SilexUI.vcxproj" Id="65d2d848-a19d-4d94-a5b5-b6d206912697" />
   </Folder>
 </Solution>

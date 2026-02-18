@@ -13,42 +13,18 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
-    <Filter Include="Source Files\Backends">
-      <UniqueIdentifier>{1282691c-f0bc-45c8-9ef4-d45915ac2e7f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Backends\D3D11">
-      <UniqueIdentifier>{22f9a6fd-ad66-4f12-a63a-016e03f48693}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Backends\Shared">
-      <UniqueIdentifier>{7065843b-c73b-44d5-8b08-34285afecdb7}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="SilexUISandbox.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="RenderD3D11.cpp">
-      <Filter>Source Files\Backends\D3D11</Filter>
-    </ClCompile>
-    <ClCompile Include="D3D11Shaders.cpp">
-      <Filter>Source Files\Backends\D3D11</Filter>
+    <ClCompile Include="LoadingScreen.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="RenderD3D11.h">
-      <Filter>Source Files\Backends\D3D11</Filter>
-    </ClInclude>
-    <ClInclude Include="Vertex.h">
-      <Filter>Source Files\Backends\Shared</Filter>
-    </ClInclude>
-    <ClInclude Include="D3D11Shaders.h">
-      <Filter>Source Files\Backends\D3D11</Filter>
-    </ClInclude>
-    <ClInclude Include="D3D11DefaultShaders.h">
-      <Filter>Source Files\Backends\D3D11</Filter>
-    </ClInclude>
-    <ClInclude Include="Matrix.h">
-      <Filter>Source Files\Backends\Shared</Filter>
+    <ClInclude Include="LoadingScreen.h">
+      <Filter>Source Files</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

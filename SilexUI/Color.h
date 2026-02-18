@@ -9,6 +9,7 @@
 	Date: 09/02/2026
 
 */
+#pragma once
 
 class Color
 {
@@ -20,10 +21,10 @@ public:
 
     unsigned long ToLong() const
     {
-        return (static_cast<unsigned long>(r) << 24) |
-            (static_cast<unsigned long>(g) << 16) |
-            (static_cast<unsigned long>(b) << 8) |
-            static_cast<unsigned long>(a);
+        return (static_cast<unsigned long>(a) << 24) |
+            (static_cast<unsigned long>(b) << 16) |
+            (static_cast<unsigned long>(g) << 8) |
+            static_cast<unsigned long>(r);
     }
 
     void ToFloat4(float outFloat4[4]) const

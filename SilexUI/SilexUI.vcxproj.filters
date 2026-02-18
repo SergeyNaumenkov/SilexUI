@@ -16,30 +16,129 @@
     <Filter Include="Source Files\Widgets">
       <UniqueIdentifier>{55630956-a9e9-405e-9ebc-2ebcfe111191}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source Files\Backend">
-      <UniqueIdentifier>{8491c57c-8264-411e-8443-7dccf51f9c87}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Source Files\Utils">
       <UniqueIdentifier>{dd378886-e2e5-435c-be2e-758efb0886e0}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\Input">
+      <UniqueIdentifier>{eab16120-c0b3-40b4-9468-2a5579a83ffb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Schemes">
+      <UniqueIdentifier>{515b5528-3fe9-455d-8fe7-e6212b6a485f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Utils\Drag And Drop">
+      <UniqueIdentifier>{264f62ae-dc9d-4984-a3fd-3cd721689d14}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Utils\App">
+      <UniqueIdentifier>{ed7bcf89-c424-4d97-a2c5-a2404e1a289f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Utils\Dragger">
+      <UniqueIdentifier>{701676b1-69fe-4efc-9129-577a4cd9cc7e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Widgets\Buttons">
+      <UniqueIdentifier>{0bd49c18-4e9d-4c31-ad01-b657409358a4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Widgets\Images">
+      <UniqueIdentifier>{e48f7479-be3e-4787-8c10-8329812752e8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Widgets\Text">
+      <UniqueIdentifier>{8b56bb97-7322-44be-9684-b71f4e918310}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Widgets\Sliders">
+      <UniqueIdentifier>{e658b23e-c2c1-4fbc-8c10-e3b20798c6a1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Widgets\Base">
+      <UniqueIdentifier>{0049ab8a-6542-4f08-99e7-8519028ac079}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Widgets\Dividers">
+      <UniqueIdentifier>{877ac14c-dbe6-4e22-a56f-1fe5b5a7ee5c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Widgets\Progress Bars">
+      <UniqueIdentifier>{5faf2f49-eaae-41d6-972d-cd0480c10105}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Widgets\Input widgets">
+      <UniqueIdentifier>{428f08c8-f17f-442a-aea5-f2095fcb187f}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="IRender.h">
-      <Filter>Source Files\Backend</Filter>
-    </ClInclude>
-    <ClInclude Include="Panel.h">
-      <Filter>Source Files\Widgets</Filter>
-    </ClInclude>
     <ClInclude Include="Vector2.h">
       <Filter>Source Files\Utils</Filter>
     </ClInclude>
     <ClInclude Include="Color.h">
       <Filter>Source Files\Utils</Filter>
     </ClInclude>
+    <ClInclude Include="Input.h">
+      <Filter>Source Files\Input</Filter>
+    </ClInclude>
+    <ClInclude Include="DragAndDrop.h">
+      <Filter>Source Files\Utils\Drag And Drop</Filter>
+    </ClInclude>
+    <ClInclude Include="SilexUIModule.h">
+      <Filter>Source Files\Utils\App</Filter>
+    </ClInclude>
+    <ClInclude Include="Button.h">
+      <Filter>Source Files\Widgets\Buttons</Filter>
+    </ClInclude>
+    <ClInclude Include="Image.h">
+      <Filter>Source Files\Widgets\Images</Filter>
+    </ClInclude>
+    <ClInclude Include="Text.h">
+      <Filter>Source Files\Widgets\Text</Filter>
+    </ClInclude>
+    <ClInclude Include="Slider.h">
+      <Filter>Source Files\Widgets\Sliders</Filter>
+    </ClInclude>
+    <ClInclude Include="Panel.h">
+      <Filter>Source Files\Widgets\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="SliderNob.h">
+      <Filter>Source Files\Widgets\Sliders</Filter>
+    </ClInclude>
+    <ClInclude Include="Divider.h">
+      <Filter>Source Files\Widgets\Dividers</Filter>
+    </ClInclude>
+    <ClInclude Include="ProgressBar.h">
+      <Filter>Source Files\Widgets\Progress Bars</Filter>
+    </ClInclude>
+    <ClInclude Include="TextEntry.h">
+      <Filter>Source Files\Widgets\Input widgets</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Input.cpp">
+      <Filter>Source Files\Input</Filter>
+    </ClCompile>
+    <ClCompile Include="DragAndDrop.cpp">
+      <Filter>Source Files\Utils\Drag And Drop</Filter>
+    </ClCompile>
+    <ClCompile Include="SilexUIModule.cpp">
+      <Filter>Source Files\Utils\App</Filter>
+    </ClCompile>
+    <ClCompile Include="Button.cpp">
+      <Filter>Source Files\Widgets\Buttons</Filter>
+    </ClCompile>
+    <ClCompile Include="Image.cpp">
+      <Filter>Source Files\Widgets\Images</Filter>
+    </ClCompile>
+    <ClCompile Include="Text.cpp">
+      <Filter>Source Files\Widgets\Text</Filter>
+    </ClCompile>
+    <ClCompile Include="Slider.cpp">
+      <Filter>Source Files\Widgets\Sliders</Filter>
+    </ClCompile>
     <ClCompile Include="Panel.cpp">
-      <Filter>Source Files\Widgets</Filter>
+      <Filter>Source Files\Widgets\Base</Filter>
+    </ClCompile>
+    <ClCompile Include="SliderNob.cpp">
+      <Filter>Source Files\Widgets\Sliders</Filter>
+    </ClCompile>
+    <ClCompile Include="Divider.cpp">
+      <Filter>Source Files\Widgets\Dividers</Filter>
+    </ClCompile>
+    <ClCompile Include="ProgressBar.cpp">
+      <Filter>Source Files\Widgets\Progress Bars</Filter>
+    </ClCompile>
+    <ClCompile Include="TextEntry.cpp">
+      <Filter>Source Files\Widgets\Input widgets</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
